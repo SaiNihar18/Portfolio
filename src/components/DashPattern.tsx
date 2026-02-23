@@ -1,36 +1,35 @@
 const DashPattern = () => {
-  const dashes = [
-    { top: '10%', left: '5%', rotate: -45 },
-    { top: '25%', left: '8%', rotate: -30 },
-    { top: '50%', left: '3%', rotate: -50 },
-    { top: '70%', left: '10%', rotate: -35 },
-    { top: '85%', left: '6%', rotate: -45 },
-    { top: '15%', right: '5%', rotate: 45 },
-    { top: '35%', right: '8%', rotate: 30 },
-    { top: '55%', right: '4%', rotate: 50 },
-    { top: '75%', right: '10%', rotate: 35 },
-    { top: '90%', right: '6%', rotate: 45 },
+  const groups = [
+    { top: '8%', left: '4%', rotate: -45, delay: 0 },
+    { top: '30%', left: '7%', rotate: -30, delay: 0.5 },
+    { top: '55%', left: '2%', rotate: -50, delay: 1 },
+    { top: '75%', left: '9%', rotate: -35, delay: 1.5 },
+    { top: '90%', left: '5%', rotate: -40, delay: 2 },
+    { top: '12%', right: '4%', rotate: 45, delay: 0.3 },
+    { top: '38%', right: '7%', rotate: 30, delay: 0.8 },
+    { top: '60%', right: '3%', rotate: 50, delay: 1.3 },
+    { top: '78%', right: '8%', rotate: 35, delay: 1.8 },
+    { top: '92%', right: '5%', rotate: 40, delay: 2.2 },
   ];
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {dashes.map((d, i) => (
+      {groups.map((g, i) => (
         <div
           key={i}
-          className="absolute"
+          className="absolute animate-float"
           style={{
-            top: d.top,
-            left: d.left,
-            right: d.right,
-            transform: `rotate(${d.rotate}deg)`,
-          }}
+            top: g.top,
+            left: g.left,
+            right: g.right,
+            '--rotate': `${g.rotate}deg`,
+            animationDelay: `${g.delay}s`,
+            transform: `rotate(${g.rotate}deg)`,
+          } as React.CSSProperties}
         >
           <div className="flex flex-col gap-1.5">
             {[0, 1, 2, 3].map((j) => (
-              <div
-                key={j}
-                className="w-8 h-[3px] bg-dash rounded-full opacity-60"
-              />
+              <div key={j} className="w-9 h-[3px] dash-line" />
             ))}
           </div>
         </div>

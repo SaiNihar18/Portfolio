@@ -10,18 +10,15 @@ const SocialIcons = () => {
 
   return (
     <div className="flex items-center gap-5">
-      {socials.map((s) => (
+      {socials.map((s, i) => (
         <a
           key={s.label}
           href="#"
           aria-label={s.label}
-          className="text-card-foreground hover:text-primary transition-colors"
+          className="social-icon text-card-foreground"
+          style={{ animationDelay: `${1.1 + i * 0.08}s` }}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="w-6 h-6"
-          >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
             <path d={s.path} />
           </svg>
         </a>
