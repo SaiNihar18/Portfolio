@@ -70,7 +70,7 @@ const ContactSection = () => {
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full px-4 py-3 border-[2.5px] border-border bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
+              className="w-full px-4 py-3 border-[2.5px] border-foreground bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
             />
             <input
               type="email"
@@ -78,7 +78,7 @@ const ContactSection = () => {
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full px-4 py-3 border-[2.5px] border-border bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
+              className="w-full px-4 py-3 border-[2.5px] border-foreground bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
             />
             <textarea
               placeholder="Your Message"
@@ -86,7 +86,7 @@ const ContactSection = () => {
               rows={4}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full px-4 py-3 border-[2.5px] border-border bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium resize-none focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
+              className="w-full px-4 py-3 border-[2.5px] border-foreground bg-card text-card-foreground placeholder:text-muted-foreground text-sm font-medium resize-none focus:outline-none focus:shadow-[4px_4px_0_0_hsl(var(--primary))] transition-shadow"
             />
             <button type="submit" className="btn-3d flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold">
               Send Message <Send size={16} />

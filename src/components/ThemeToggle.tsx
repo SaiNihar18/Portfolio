@@ -4,9 +4,7 @@ import { Sun, Moon } from "lucide-react";
 const ThemeToggle = () => {
   const [dark, setDark] = useState(() => {
     if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("theme");
-      if (saved) return saved === "dark";
-      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return document.documentElement.classList.contains("dark");
     }
     return false;
   });

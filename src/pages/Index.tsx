@@ -72,7 +72,7 @@ const Index = () => {
             </div>
           </div>
 
-          <div className="border-t-2 border-border/50 mx-8" />
+          <div className="border-t-2 border-foreground/15 mx-8" />
 
           <div
             className="px-8 py-6 animate-slide-up"
