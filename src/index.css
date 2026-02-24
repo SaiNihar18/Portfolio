@@ -38,6 +38,9 @@
 
     --dash-color: 330 50% 65%;
 
+    --shadow-color: 0 0% 15%;
+    --shadow-strength: 1;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -79,6 +82,9 @@
 
     --dash-color: 330 40% 30%;
 
+    --shadow-color: 220 40% 5%;
+    --shadow-strength: 0.5;
+
     --sidebar-background: 220 20% 12%;
     --sidebar-foreground: 0 0% 90%;
     --sidebar-primary: 0 0% 95%;
@@ -107,34 +113,34 @@
 
 @layer components {
   .card-3d {
-    @apply bg-card border-[3px] border-foreground relative transition-all duration-300;
-    box-shadow: 8px 8px 0px 0px hsl(var(--foreground));
+    @apply bg-card border-[3px] border-border relative transition-all duration-300;
+    box-shadow: 8px 8px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
   }
   .card-3d:hover {
-    box-shadow: 12px 12px 0px 0px hsl(var(--foreground));
+    box-shadow: 12px 12px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
     transform: translate(-2px, -2px);
   }
 
   .btn-3d {
-    @apply border-[2.5px] border-foreground font-semibold relative transition-all duration-200 cursor-pointer;
-    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
+    @apply border-[2.5px] border-border font-semibold relative transition-all duration-200 cursor-pointer;
+    box-shadow: 4px 4px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
   }
   .btn-3d:hover {
-    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
+    box-shadow: 6px 6px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
     transform: translate(-1px, -1px);
   }
   .btn-3d:active {
-    box-shadow: 1px 1px 0px 0px hsl(var(--foreground));
+    box-shadow: 1px 1px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
     transform: translate(3px, 3px);
   }
 
   .avatar-ring {
-    @apply rounded-full border-[3px] border-foreground overflow-hidden transition-transform duration-500;
-    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
+    @apply rounded-full border-[3px] border-border overflow-hidden transition-transform duration-500;
+    box-shadow: 4px 4px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
   }
   .avatar-ring:hover {
     transform: scale(1.05) rotate(2deg);
-    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
+    box-shadow: 6px 6px 0px 0px hsl(var(--shadow-color) / var(--shadow-strength));
   }
 
   .social-icon {
