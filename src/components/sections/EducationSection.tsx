@@ -25,8 +25,8 @@ const EducationSection = () => {
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[3px] bg-foreground -translate-x-1/2 hidden md:block" />
-          <div className="absolute left-6 top-0 bottom-0 w-[3px] bg-foreground md:hidden" />
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[3px] bg-border -translate-x-1/2 hidden md:block" />
+          <div className="absolute left-6 top-0 bottom-0 w-[3px] bg-border md:hidden" />
 
           <div className="flex flex-col gap-8">
             {education.map((edu, i) => (
@@ -37,7 +37,7 @@ const EducationSection = () => {
                 }`}
               >
                 {/* Dot */}
-                <div className="absolute left-6 md:left-1/2 w-4 h-4 bg-primary border-[3px] border-foreground -translate-x-1/2 top-6 z-10" />
+                <div className="absolute left-6 md:left-1/2 w-4 h-4 bg-primary border-[3px] border-border -translate-x-1/2 top-6 z-10" />
 
                 {/* Card */}
                 <div className={`ml-14 md:ml-0 md:w-[45%] ${i % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
