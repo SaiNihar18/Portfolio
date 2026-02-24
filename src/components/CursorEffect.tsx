@@ -1,109 +1,138 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-interface Particle {
-  id: number;
+interface Trail {
   x: number;
   y: number;
+  age: number;
+  vx: number;
+  vy: number;
+  hue: number;
   size: number;
-  opacity: number;
-  lifetime: number;
 }
 
 const CursorEffect = () => {
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
-  const [particles, setParticles] = useState<Particle[]>([]);
-  const idRef = useRef(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouse = useRef({ x: -200, y: -200 });
+  const trails = useRef<Trail[]>([]);
+  const raf = useRef(0);
 
   useEffect(() => {
-    let lastSpawn = 0;
-    const handleMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d")!;
 
-      const now = Date.now();
-      if (now - lastSpawn > 60) {
-        lastSpawn = now;
-        const id = idRef.current++;
-        setParticles((prev) => [
-          ...prev.slice(-20),
-          {
-            id,
-            x: e.clientX + (Math.random() - 0.5) * 30,
-            y: e.clientY + (Math.random() - 0.5) * 30,
-            size: Math.random() * 8 + 4,
-            opacity: 1,
-            lifetime: Date.now(),
-          },
-        ]);
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const handleMove = (e: MouseEvent) => {
+      const prev = mouse.current;
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      mouse.current = { x: e.clientX, y: e.clientY };
+
+      // Spawn particles along movement
+      const count = Math.min(Math.floor(Math.sqrt(dx * dx + dy * dy) / 4), 8);
+      for (let i = 0; i < count; i++) {
+        const t = i / count;
+        trails.current.push({
+          x: prev.x + dx * t + (Math.random() - 0.5) * 20,
+          y: prev.y + dy * t + (Math.random() - 0.5) * 20,
+          age: 0,
+          vx: (Math.random() - 0.5) * 2 + dx * 0.02,
+          vy: (Math.random() - 0.5) * 2 + dy * 0.02 - Math.random() * 0.5,
+          hue: 310 + Math.random() * 60, // pink to orange range
+          size: Math.random() * 6 + 3,
+        });
       }
+      // Limit particles
+      if (trails.current.length > 120) trails.current = trails.current.slice(-120);
     };
 
     window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
 
-  // Clean up old particles
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setParticles((prev) =>
-        prev.filter((p) => Date.now() - p.lifetime < 800)
-      );
-    }, 100);
-    return () => clearInterval(interval);
+    const maxAge = 60;
+    const loop = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw main glow
+      const mx = mouse.current.x;
+      const my = mouse.current.y;
+      const grad = ctx.createRadialGradient(mx, my, 0, mx, my, 180);
+      grad.addColorStop(0, "hsla(330, 80%, 70%, 0.15)");
+      grad.addColorStop(0.5, "hsla(330, 80%, 70%, 0.04)");
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.fillRect(mx - 200, my - 200, 400, 400);
+
+      // Update & draw trails
+      const alive: Trail[] = [];
+      for (const p of trails.current) {
+        p.age++;
+        if (p.age > maxAge) continue;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02; // slight gravity
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+
+        const life = 1 - p.age / maxAge;
+        const alpha = life * life * 0.7;
+        const s = p.size * life;
+
+        // Glowing particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, s, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 80%, 75%, ${alpha})`;
+        ctx.fill();
+
+        // Outer glow
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, s * 3, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 80%, 70%, ${alpha * 0.15})`;
+        ctx.fill();
+
+        alive.push(p);
+      }
+      trails.current = alive;
+
+      // Draw connecting lines between close particles
+      for (let i = 0; i < alive.length; i++) {
+        for (let j = i + 1; j < alive.length; j++) {
+          const a = alive[i], b = alive[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 60) {
+            const lifeA = 1 - a.age / maxAge;
+            const lifeB = 1 - b.age / maxAge;
+            const alpha = Math.min(lifeA, lifeB) * (1 - dist / 60) * 0.3;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `hsla(330, 70%, 75%, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      raf.current = requestAnimationFrame(loop);
+    };
+    raf.current = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf.current);
+      window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("resize", resize);
+    };
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[5]">
-      {/* Main glow that follows cursor */}
-      <div
-        className="absolute rounded-full transition-transform duration-100 ease-out"
-        style={{
-          left: mousePos.x - 120,
-          top: mousePos.y - 120,
-          width: 240,
-          height: 240,
-          background:
-            "radial-gradient(circle, hsl(330 80% 70% / 0.2) 0%, hsl(330 80% 70% / 0.05) 50%, transparent 70%)",
-          filter: "blur(10px)",
-        }}
-      />
-
-      {/* Smaller inner glow */}
-      <div
-        className="absolute rounded-full transition-transform duration-75 ease-out"
-        style={{
-          left: mousePos.x - 40,
-          top: mousePos.y - 40,
-          width: 80,
-          height: 80,
-          background:
-            "radial-gradient(circle, hsl(330 100% 85% / 0.35) 0%, transparent 70%)",
-          filter: "blur(4px)",
-        }}
-      />
-
-      {/* Trailing particles */}
-      {particles.map((p) => {
-        const age = (Date.now() - p.lifetime) / 800;
-        const opacity = Math.max(0, 1 - age);
-        const scale = 1 - age * 0.5;
-        return (
-          <div
-            key={p.id}
-            className="absolute rounded-full"
-            style={{
-              left: p.x - p.size / 2,
-              top: p.y - p.size / 2,
-              width: p.size,
-              height: p.size,
-              background: `hsl(330 80% 75% / ${opacity * 0.6})`,
-              transform: `scale(${scale})`,
-              boxShadow: `0 0 ${p.size * 2}px hsl(330 80% 70% / ${opacity * 0.4})`,
-              transition: "opacity 0.1s",
-            }}
-          />
-        );
-      })}
-    </div>
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-[5]"
+    />
   );
 };
 
