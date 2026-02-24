@@ -1,75 +1,97 @@
 import { Phone, MessageSquare, Mail } from "lucide-react";
 import avatar from "@/assets/avatar.jpg";
 import DashPattern from "@/components/DashPattern";
+import Navbar from "@/components/Navbar";
 import SocialIcons from "@/components/SocialIcons";
+import AboutSection from "@/components/sections/AboutSection";
+import EducationSection from "@/components/sections/EducationSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import ResearchSection from "@/components/sections/ResearchSection";
+import SkillsSection from "@/components/sections/SkillsSection";
+import CertificationsSection from "@/components/sections/CertificationsSection";
+import ResumeSection from "@/components/sections/ResumeSection";
+import ContactSection from "@/components/sections/ContactSection";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-background relative overflow-x-hidden">
       <DashPattern />
+      <Navbar />
 
-      <div
-        className="w-full max-w-lg card-3d relative z-10 animate-fade-up"
-        style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards" }}
-      >
-        {/* Avatar */}
-        <div className="px-8 pt-10 pb-6">
-          <div
-            className="flex justify-center mb-6 animate-fade-scale"
-            style={{ animationDelay: "0.4s", opacity: 0, animationFillMode: "forwards" }}
-          >
-            <div className="w-32 h-32 avatar-ring">
-              <img src={avatar} alt="Alex Murphy" className="w-full h-full object-cover" />
+      {/* Hero / Home */}
+      <section id="home" className="min-h-screen flex items-center justify-center p-4 pt-20">
+        <div
+          className="w-full max-w-lg card-3d relative z-10 animate-fade-up"
+          style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards" }}
+        >
+          <div className="px-8 pt-10 pb-6">
+            <div
+              className="flex justify-center mb-6 animate-fade-scale"
+              style={{ animationDelay: "0.4s", opacity: 0, animationFillMode: "forwards" }}
+            >
+              <div className="w-32 h-32 avatar-ring">
+                <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <h1
+              className="text-4xl text-card-foreground mb-2 animate-slide-up"
+              style={{ animationDelay: "0.55s", opacity: 0, animationFillMode: "forwards" }}
+            >
+              Sai Nihar Kunala
+            </h1>
+
+            <p
+              className="text-sm font-semibold text-primary mb-4 animate-slide-up"
+              style={{ animationDelay: "0.6s", opacity: 0, animationFillMode: "forwards" }}
+            >
+              Data Science · Machine Learning · Deep Learning
+            </p>
+
+            <p
+              className="text-muted-foreground leading-relaxed animate-slide-up"
+              style={{ animationDelay: "0.7s", opacity: 0, animationFillMode: "forwards" }}
+            >
+              B.Tech CSE student passionate about building data-driven solutions, model experimentation, and converting analytical results into actionable insights.
+            </p>
+
+            <div
+              className="flex gap-3 mt-6 animate-slide-up"
+              style={{ animationDelay: "0.85s", opacity: 0, animationFillMode: "forwards" }}
+            >
+              <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground">
+                Contact <Mail size={16} />
+              </a>
+              <a href="#projects" onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground">
+                Projects <MessageSquare size={16} />
+              </a>
+              <a href="#resume" onClick={(e) => { e.preventDefault(); document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground">
+                Resume <Phone size={16} />
+              </a>
             </div>
           </div>
 
-          <h1
-            className="text-4xl text-card-foreground mb-4 animate-slide-up"
-            style={{ animationDelay: "0.55s", opacity: 0, animationFillMode: "forwards" }}
-          >
-            Alex Murphy
-          </h1>
-
-          <p
-            className="text-muted-foreground leading-relaxed animate-slide-up"
-            style={{ animationDelay: "0.7s", opacity: 0, animationFillMode: "forwards" }}
-          >
-            Ornare consectetur ata{" "}
-            <a href="#" className="text-primary underline hover:opacity-80 transition-opacity">
-              interdum consectetur
-            </a>
-            , ligula diam iaculis non{" "}
-            <a href="#" className="text-primary underline hover:opacity-80 transition-opacity">
-              lorem magna
-            </a>{" "}
-            magna et morbi. Curabitur turpis porttitor primis venenatis dictum eu aliquam.
-          </p>
+          <div className="border-t-2 border-foreground/15 mx-8" />
 
           <div
-            className="flex gap-3 mt-6 animate-slide-up"
-            style={{ animationDelay: "0.85s", opacity: 0, animationFillMode: "forwards" }}
+            className="px-8 py-6 animate-slide-up"
+            style={{ animationDelay: "1s", opacity: 0, animationFillMode: "forwards" }}
           >
-            <button className="btn-3d flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground">
-              Call <Phone size={16} />
-            </button>
-            <button className="btn-3d flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground">
-              Message <MessageSquare size={16} />
-            </button>
-            <button className="btn-3d flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground">
-              Email <Mail size={16} />
-            </button>
+            <SocialIcons />
           </div>
         </div>
+      </section>
 
-        <div className="border-t-2 border-foreground/15 mx-8" />
-
-        <div
-          className="px-8 py-6 animate-slide-up"
-          style={{ animationDelay: "1s", opacity: 0, animationFillMode: "forwards" }}
-        >
-          <SocialIcons />
-        </div>
-      </div>
+      <AboutSection />
+      <EducationSection />
+      <ProjectsSection />
+      <ResearchSection />
+      <SkillsSection />
+      <CertificationsSection />
+      <ResumeSection />
+      <ContactSection />
+      <Footer />
     </div>
   );
 };
