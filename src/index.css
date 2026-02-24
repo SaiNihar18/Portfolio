@@ -110,31 +110,55 @@
     @apply bg-card border-[3px] border-foreground relative transition-all duration-300;
     box-shadow: 8px 8px 0px 0px hsl(var(--foreground));
   }
+  .dark .card-3d {
+    border-color: hsl(var(--border));
+    box-shadow: 8px 8px 0px 0px hsl(var(--border));
+  }
   .card-3d:hover {
     box-shadow: 12px 12px 0px 0px hsl(var(--foreground));
     transform: translate(-2px, -2px);
+  }
+  .dark .card-3d:hover {
+    box-shadow: 12px 12px 0px 0px hsl(var(--border));
   }
 
   .btn-3d {
     @apply border-[2.5px] border-foreground font-semibold relative transition-all duration-200 cursor-pointer;
     box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
   }
+  .dark .btn-3d {
+    border-color: hsl(var(--border));
+    box-shadow: 4px 4px 0px 0px hsl(var(--border));
+  }
   .btn-3d:hover {
     box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
     transform: translate(-1px, -1px);
   }
+  .dark .btn-3d:hover {
+    box-shadow: 6px 6px 0px 0px hsl(var(--border));
+  }
   .btn-3d:active {
     box-shadow: 1px 1px 0px 0px hsl(var(--foreground));
     transform: translate(3px, 3px);
+  }
+  .dark .btn-3d:active {
+    box-shadow: 1px 1px 0px 0px hsl(var(--border));
   }
 
   .avatar-ring {
     @apply rounded-full border-[3px] border-foreground overflow-hidden transition-transform duration-500;
     box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
   }
+  .dark .avatar-ring {
+    border-color: hsl(var(--border));
+    box-shadow: 4px 4px 0px 0px hsl(var(--border));
+  }
   .avatar-ring:hover {
     transform: scale(1.05) rotate(2deg);
     box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
+  }
+  .dark .avatar-ring:hover {
+    box-shadow: 6px 6px 0px 0px hsl(var(--border));
   }
 
   .social-icon {
