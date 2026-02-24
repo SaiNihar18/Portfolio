@@ -1,4 +1,4 @@
-import { Phone, MessageSquare, Mail } from "lucide-react";
+import { FileText, FolderCode, Mail } from "lucide-react";
 import avatar from "@/assets/avatar.jpg";
 import DashPattern from "@/components/DashPattern";
 import Navbar from "@/components/Navbar";
@@ -20,12 +20,12 @@ const Index = () => {
       <Navbar />
 
       {/* Hero / Home */}
-      <section id="home" className="min-h-screen flex items-center justify-center p-4 pt-20">
+      <section id="home" className="min-h-screen flex items-center justify-center px-4 sm:p-4 pt-24 sm:pt-20 pb-8">
         <div
-          className="w-full max-w-lg card-3d relative z-10 animate-fade-up"
+          className="w-full max-w-lg card-3d relative z-10 animate-fade-up overflow-hidden"
           style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards" }}
         >
-          <div className="px-8 pt-10 pb-6">
+          <div className="px-5 sm:px-8 pt-8 sm:pt-10 pb-6">
             <div
               className="flex justify-center mb-6 animate-fade-scale"
               style={{ animationDelay: "0.4s", opacity: 0, animationFillMode: "forwards" }}
@@ -57,25 +57,25 @@ const Index = () => {
             </p>
 
             <div
-              className="flex gap-3 mt-6 animate-slide-up"
+              className="flex flex-wrap gap-3 mt-6 animate-slide-up"
               style={{ animationDelay: "0.85s", opacity: 0, animationFillMode: "forwards" }}
             >
-              <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground">
+              <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-primary text-primary-foreground text-sm sm:text-base">
                 Contact <Mail size={16} />
               </a>
-              <a href="#projects" onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground">
-                Projects <MessageSquare size={16} />
+              <a href="#projects" onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-secondary text-secondary-foreground text-sm sm:text-base">
+                Projects <FolderCode size={16} />
               </a>
-              <a href="#resume" onClick={(e) => { e.preventDefault(); document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground">
-                Resume <Phone size={16} />
+              <a href="#resume" onClick={(e) => { e.preventDefault(); document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" }); }} className="btn-3d flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-accent text-accent-foreground text-sm sm:text-base">
+                Resume <FileText size={16} />
               </a>
             </div>
           </div>
 
-          <div className="border-t-2 border-foreground/15 dark:border-border/30 mx-8" />
+          <div className="border-t-2 border-foreground/15 dark:border-border/30 mx-5 sm:mx-8" />
 
           <div
-            className="px-8 py-6 animate-slide-up"
+            className="px-5 sm:px-8 py-6 animate-slide-up"
             style={{ animationDelay: "1s", opacity: 0, animationFillMode: "forwards" }}
           >
             <SocialIcons />
