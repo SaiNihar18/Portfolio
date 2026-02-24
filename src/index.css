@@ -37,7 +37,6 @@
     --radius: 0.5rem;
 
     --dash-color: 330 50% 65%;
-    --shadow: 0 0% 15%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -79,7 +78,6 @@
     --ring: 330 70% 65%;
 
     --dash-color: 330 40% 30%;
-    --shadow: 220 20% 4%;
 
     --sidebar-background: 220 20% 12%;
     --sidebar-foreground: 0 0% 90%;
@@ -109,34 +107,34 @@
 
 @layer components {
   .card-3d {
-    @apply bg-card border-[3px] border-border relative transition-all duration-300;
-    box-shadow: 8px 8px 0px 0px hsl(var(--shadow));
+    @apply bg-card border-[3px] border-foreground relative transition-all duration-300;
+    box-shadow: 8px 8px 0px 0px hsl(var(--foreground));
   }
   .card-3d:hover {
-    box-shadow: 12px 12px 0px 0px hsl(var(--shadow));
+    box-shadow: 12px 12px 0px 0px hsl(var(--foreground));
     transform: translate(-2px, -2px);
   }
 
   .btn-3d {
-    @apply border-[2.5px] border-border font-semibold relative transition-all duration-200 cursor-pointer;
-    box-shadow: 4px 4px 0px 0px hsl(var(--shadow));
+    @apply border-[2.5px] border-foreground font-semibold relative transition-all duration-200 cursor-pointer;
+    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
   }
   .btn-3d:hover {
-    box-shadow: 6px 6px 0px 0px hsl(var(--shadow));
+    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
     transform: translate(-1px, -1px);
   }
   .btn-3d:active {
-    box-shadow: 1px 1px 0px 0px hsl(var(--shadow));
+    box-shadow: 1px 1px 0px 0px hsl(var(--foreground));
     transform: translate(3px, 3px);
   }
 
   .avatar-ring {
-    @apply rounded-full border-[3px] border-border overflow-hidden transition-transform duration-500;
-    box-shadow: 4px 4px 0px 0px hsl(var(--shadow));
+    @apply rounded-full border-[3px] border-foreground overflow-hidden transition-transform duration-500;
+    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
   }
   .avatar-ring:hover {
     transform: scale(1.05) rotate(2deg);
-    box-shadow: 6px 6px 0px 0px hsl(var(--shadow));
+    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
   }
 
   .social-icon {

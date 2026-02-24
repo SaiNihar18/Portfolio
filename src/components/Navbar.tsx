@@ -44,7 +44,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-card/90 backdrop-blur-md border-b-[3px] border-border shadow-[0_4px_0_0_hsl(var(--shadow))]"
+          ? "bg-card/90 backdrop-blur-md border-b-[3px] border-foreground shadow-[0_4px_0_0_hsl(var(--foreground))]"
           : "bg-transparent"
       }`}
     >
@@ -66,8 +66,8 @@ const Navbar = () => {
               onClick={(e) => { e.preventDefault(); handleClick(item.href); }}
               className={`px-3 py-1.5 text-sm font-semibold transition-all duration-200 border-2 ${
                 active === item.href.slice(1)
-                  ? "border-border bg-primary text-primary-foreground shadow-[3px_3px_0_0_hsl(var(--shadow))]"
-                  : "border-transparent hover:border-border hover:shadow-[2px_2px_0_0_hsl(var(--shadow))]"
+                  ? "border-foreground bg-primary text-primary-foreground shadow-[3px_3px_0_0_hsl(var(--foreground))]"
+                  : "border-transparent hover:border-foreground hover:shadow-[2px_2px_0_0_hsl(var(--foreground))]"
               }`}
             >
               {item.label}
@@ -91,7 +91,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-card border-b-[3px] border-border shadow-[0_4px_0_0_hsl(var(--shadow))]">
+        <div className="md:hidden bg-card border-b-[3px] border-foreground shadow-[0_4px_0_0_hsl(var(--foreground))]">
           <div className="px-6 py-4 flex flex-col gap-2">
             {navItems.map((item) => (
               <a
@@ -100,8 +100,8 @@ const Navbar = () => {
                 onClick={(e) => { e.preventDefault(); handleClick(item.href); }}
                 className={`px-4 py-2 font-semibold transition-all duration-200 border-2 ${
                   active === item.href.slice(1)
-                    ? "border-border bg-primary text-primary-foreground shadow-[3px_3px_0_0_hsl(var(--shadow))]"
-                    : "border-transparent hover:border-border"
+                    ? "border-foreground bg-primary text-primary-foreground shadow-[3px_3px_0_0_hsl(var(--foreground))]"
+                    : "border-transparent hover:border-foreground"
                 }`}
               >
                 {item.label}
