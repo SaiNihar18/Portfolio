@@ -8,7 +8,7 @@ const ResearchSection = () => {
           Research Work
         </h2>
 
-        <div className="card-3d p-8 md:p-10 border-primary border-[3px] relative">
+        <div className="card-3d p-8 md:p-10 border-primary dark:border-primary border-[3px] relative">
           {/* Highlight badge */}
           <div className="absolute -top-4 left-6 btn-3d px-4 py-1 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
             <FileText size={12} className="inline mr-1 -mt-0.5" />
