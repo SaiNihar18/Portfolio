@@ -1,18 +1,41 @@
 import { Phone, MessageSquare, Mail } from "lucide-react";
+import { useRef, useCallback } from "react";
 import avatar from "@/assets/avatar.jpg";
 import DashPattern from "@/components/DashPattern";
 import CursorEffect from "@/components/CursorEffect";
 import SocialIcons from "@/components/SocialIcons";
 
 const Index = () => {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate(${-x * 4}px, ${-y * 4}px)`;
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.transition = "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+    card.style.transform = "perspective(800px) rotateY(0deg) rotateX(0deg)";
+    setTimeout(() => { if (card) card.style.transition = "transform 0.1s ease-out"; }, 500);
+  }, []);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       <DashPattern />
       <CursorEffect />
 
       <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
         className="w-full max-w-lg card-3d relative z-10 animate-fade-up"
-        style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards" }}
+        style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards", transition: "transform 0.1s ease-out" }}
       >
         {/* Avatar */}
         <div className="px-8 pt-10 pb-6">
