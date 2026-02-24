@@ -33,7 +33,7 @@ const ResumeSection = () => {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] sm:h-[85vh] p-0 gap-0 flex flex-col overflow-hidden">
+        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] sm:h-[85vh] p-0 gap-0 flex flex-col overflow-hidden [&>button[class*='absolute']]:hidden">
           <DialogTitle className="sr-only">Resume Preview</DialogTitle>
 
           {/* Toolbar */}
