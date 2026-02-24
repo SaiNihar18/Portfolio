@@ -1,12 +1,14 @@
 import { Phone, MessageSquare, Mail } from "lucide-react";
 import avatar from "@/assets/avatar.jpg";
 import DashPattern from "@/components/DashPattern";
+import CursorEffect from "@/components/CursorEffect";
 import SocialIcons from "@/components/SocialIcons";
 
 const Index = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       <DashPattern />
+      <CursorEffect />
 
       <div
         className="w-full max-w-lg card-3d relative z-10 animate-fade-up"
