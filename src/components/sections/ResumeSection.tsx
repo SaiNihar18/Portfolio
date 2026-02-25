@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const RESUME_URL = "/src/assets/DS_Resume_1.pdf";
+const RESUME_URL = "/DS_Resume_1.pdf";
 
 const ResumeSection = () => {
   const [open, setOpen] = useState(false);
