@@ -1,73 +1,115 @@
-# Welcome to your Lovable project
+# Sai Nihar Kunala - Data Science Portfolio
 
-## Project info
+## About
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This is a modern, responsive portfolio website showcasing my work as a Data Scientist and Machine Learning Engineer. Built with cutting-edge technologies including React, TypeScript, and Tailwind CSS.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
+## Technologies Used
 
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **Vite** - Next generation frontend tooling
+- **TypeScript** - Typed JavaScript
+- **React** - UI library
+- **shadcn-ui** - High-quality UI components
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Router** - Client-side routing
+- **React Hook Form** - Performant forms
+- **Recharts** - Composable charting library
 
-## How can I deploy this project?
+## Development Setup
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### Prerequisites
+- Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-## Can I connect a custom domain to my Lovable project?
+### Installation & Development
 
-Yes, you can!
+```sh
+# Step 1: Clone the repository
+git clone <YOUR_GIT_URL>
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+# Step 2: Navigate to the project directory
+cd <YOUR_PROJECT_NAME>
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Step 3: Install dependencies
+npm install
+
+# Step 4: Start the development server with auto-reloading
+npm run dev
+```
+
+The development server will start at `http://localhost:8080/`
+
+## Build & Deployment
+
+To create a production build:
+
+```sh
+npm run build
+```
+
+To preview the production build locally:
+
+```sh
+npm run preview
+```
+
+## Testing
+
+Run tests with:
+
+```sh
+npm run test        # Run tests once
+npm run test:watch  # Watch mode for development
+```
+
+## Linting
+
+Check code quality:
+
+```sh
+npm run lint
+```
+
+## Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── sections/       # Page sections (About, Projects, etc.)
+│   ├── ui/             # shadcn-ui components
+│   └── ...             # Navigation, Footer, etc.
+├── pages/              # Page components
+├── assets/             # Images and static files
+├── lib/                # Utility functions
+├── hooks/              # Custom React hooks
+└── App.tsx             # Main application component
+```
+
+## Features
+
+- ✨ Modern, responsive design
+- 🌓 Dark/Light theme support
+- 📱 Mobile-friendly interface
+- ⚡ Fast performance with Vite
+- ♿ Accessible components with Radix UI
+- 🎯 Smooth scroll navigation
+- 📊 Project showcase with filtering
+- 🔗 Social media integration
+- 📄 Resume preview with zoom
+
+## Sections
+
+- **Home** - Hero section with introduction
+- **About** - Personal background and focus areas
+- **Education** - Academic credentials
+- **Skills** - Technical skills organized by category
+- **Projects** - Featured project showcase with GitHub links
+- **Research** - Published research and publications
+- **Certifications** - Professional certifications and achievements
+- **Resume** - Download and preview resume
+- **Contact** - Get in touch form and contact information
+
+## License
+
+© 2025 Sai Nihar Kunala. All rights reserved.

@@ -1,14 +1,27 @@
 import { useState } from "react";
-import { Mail, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sent">("idle");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // placeholder
-    alert("Message sent! (placeholder)");
+    
+    // Create mailto link with pre-filled subject and body
+    const subject = `Portfolio Contact from ${form.name}`;
+    const body = `From: ${form.email}\n\nMessage:\n${form.message}`;
+    const mailtoLink = `mailto:sainiharkunala@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    // Open email client
+    window.location.href = mailtoLink;
+    
+    // Show success message
+    setStatus("sent");
     setForm({ name: "", email: "", message: "" });
+    
+    // Reset message after 3 seconds
+    setTimeout(() => setStatus("idle"), 3000);
   };
 
   const links = [
@@ -35,7 +48,7 @@ const ContactSection = () => {
               <h3 className="font-serif text-xl text-card-foreground mb-4">Contact Info</h3>
               <div className="space-y-4 mb-6">
                 {links.map((l) => (
-                  <a key={l.label} href={l.href} className="flex items-center gap-3 text-sm text-card-foreground hover:text-primary transition-colors">
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-card-foreground hover:text-primary transition-colors">
                     <div className="btn-3d p-2 bg-primary text-primary-foreground">
                       <l.icon size={16} />
                     </div>
@@ -64,6 +77,13 @@ const ContactSection = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="card-3d p-6 flex flex-col gap-4">
+            {status === "sent" && (
+              <div className="flex items-center gap-2 p-3 rounded-lg text-sm font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                <CheckCircle size={16} />
+                Email client opened! Please fill in and send.
+              </div>
+            )}
+
             <input
               type="text"
               placeholder="Your Name"
@@ -91,6 +111,9 @@ const ContactSection = () => {
             <button type="submit" className="btn-3d flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold">
               Send Message <Send size={16} />
             </button>
+            <p className="text-xs text-muted-foreground text-center">
+              Your default email client will open with your message pre-filled.
+            </p>
           </form>
         </div>
       </div>

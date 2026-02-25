@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const RESUME_URL = "/resume.pdf";
+const RESUME_URL = "/src/assets/DS_Resume_1.pdf";
 
 const ResumeSection = () => {
   const [open, setOpen] = useState(false);
@@ -59,6 +59,8 @@ const ResumeSection = () => {
               <a
                 href={RESUME_URL}
                 download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Download"
               >

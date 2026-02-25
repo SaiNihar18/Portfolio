@@ -149,6 +149,10 @@
     @apply rounded-full border-[3px] border-foreground overflow-hidden transition-transform duration-500;
     box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
   }
+  .avatar-ring img {
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+  }
   .dark .avatar-ring {
     border-color: hsl(var(--border));
     box-shadow: 4px 4px 0px 0px hsl(var(--border));

@@ -30,8 +30,8 @@ const Index = () => {
               className="flex justify-center mb-6 animate-fade-scale"
               style={{ animationDelay: "0.4s", opacity: 0, animationFillMode: "forwards" }}
             >
-              <div className="w-32 h-32 avatar-ring">
-                <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover" />
+              <div className="w-40 h-40 avatar-ring">
+                <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover rounded-full" />
               </div>
             </div>
 
@@ -46,7 +46,7 @@ const Index = () => {
               className="text-sm font-semibold text-primary mb-4 animate-slide-up"
               style={{ animationDelay: "0.6s", opacity: 0, animationFillMode: "forwards" }}
             >
-              Data Science · Machine Learning · Deep Learning
+              Data Science · Machine Learning · Artificial Intelligence
             </p>
 
             <p

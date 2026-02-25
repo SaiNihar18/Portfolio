@@ -17,8 +17,8 @@ const AboutSection = () => {
 
         <div className="card-3d p-8 md:p-10">
           <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-            <div className="w-36 h-36 avatar-ring flex-shrink-0">
-              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover" />
+            <div className="w-40 h-40 avatar-ring flex-shrink-0">
+              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover rounded-full" />
             </div>
             <div className="flex-1 text-center md:text-left">
               <p className="text-muted-foreground leading-relaxed mb-6">

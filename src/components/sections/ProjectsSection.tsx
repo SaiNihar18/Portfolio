@@ -9,7 +9,7 @@ const projects = [
       "SQL analysis for sales trends, customer behavior, and product profitability",
     ],
     tech: ["Python", "SQL", "Pandas", "Matplotlib"],
-    github: "#",
+    github: "https://github.com/SaiNihar18/walmart-data-insights",
   },
   {
     title: "Pashu Vision",
@@ -19,7 +19,7 @@ const projects = [
       "Client-side inference with multilingual support and optimized performance",
     ],
     tech: ["Python", "ONNX", "ResNet-50", "JavaScript"],
-    github: "#",
+    github: "https://github.com/SaiNihar18/Pashu-Vision",
   },
   {
     title: "Brain Tumor Detection",
@@ -29,7 +29,7 @@ const projects = [
       "Applied preprocessing, normalization, and data augmentation",
     ],
     tech: ["Python", "TensorFlow", "Xception", "NumPy"],
-    github: "#",
+    github: "https://github.com/SaiNihar18/NeuroScanAI",
   },
 ];
 
@@ -61,7 +61,7 @@ const ProjectsSection = () => {
                   </span>
                 ))}
               </div>
-              <a href={proj.github} className="btn-3d flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold mt-auto">
+              <a href={proj.github} target="_blank" rel="noopener noreferrer" className="btn-3d flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold mt-auto">
                 GitHub <ExternalLink size={14} />
               </a>
             </div>

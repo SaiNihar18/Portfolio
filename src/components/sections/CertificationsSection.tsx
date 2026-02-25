@@ -1,9 +1,9 @@
-import { Award } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
 
 const certifications = [
-  { title: "Microsoft Azure Data Fundamentals (DP-900)", year: "2025" },
-  { title: "Oracle Cloud Infrastructure Generative AI Professional", year: "2025" },
-  { title: "NPTEL Data Science for Engineers (Elite + Silver)", year: "2025" },
+  { title: "Microsoft Azure Data Fundamentals (DP-900)", year: "2025", link: "https://www.credly.com/badges/37ba80d9-e24b-42b3-b4aa-350823b79301/linked_in_profile" },
+  { title: "Oracle Cloud Infrastructure Generative AI Professional", year: "2025", link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=85DC3BC71D4568A0DF787B5BC54A80E627D324AB8107E5A866526CE31A279E70" },
+  { title: "NPTEL Data Science for Engineers (Elite + Silver)", year: "2025", link: "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS101S65050073809119307" },
 ];
 
 const achievements = [
@@ -27,12 +27,21 @@ const CertificationsSection = () => {
             </h3>
             <div className="space-y-4">
               {certifications.map((cert) => (
-                <div key={cert.title} className="flex items-start gap-3">
+                <a
+                  key={cert.title}
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 hover:opacity-80 transition-opacity group"
+                >
                   <span className="btn-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold flex-shrink-0 mt-0.5">
                     {cert.year}
                   </span>
-                  <p className="text-sm text-card-foreground font-medium">{cert.title}</p>
-                </div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm text-card-foreground font-medium">{cert.title}</p>
+                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                </a>
               ))}
             </div>
           </div>
