@@ -4,9 +4,6 @@
   "installCommand": "npm install",
   "framework": "vite",
   "outputDirectory": "dist",
-  "env": {
-    "VITE_APP_NAME": "@SaiNiharKunala"
-  },
   "headers": [
     {
       "source": "/(.*)\\.(js|css|ttf|woff2?|ico|svg|png|jpg|jpeg)$",
