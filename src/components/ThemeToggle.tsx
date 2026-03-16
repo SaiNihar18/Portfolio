@@ -6,7 +6,7 @@ const ThemeToggle = () => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("theme");
       if (saved) return saved === "dark";
-      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return false;
     }
     return false;
   });
