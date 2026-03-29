@@ -2,6 +2,36 @@ import { ExternalLink } from "lucide-react";
 
 const projects = [
   {
+    title: "Semantic Cache Search",
+    subtitle: "Cluster-Aware Semantic Retrieval API",
+    bullets: [
+      "Built FastAPI search pipeline using MiniLM embeddings, FAISS, and GMM-based fuzzy clustering",
+      "Implemented semantic cache to detect paraphrased repeat queries and reduce lookup latency",
+    ],
+    tech: ["Python", "FastAPI", "FAISS", "SentenceTransformers"],
+    github: "https://github.com/SaiNihar18/semantic-cache-search",
+  },
+  {
+    title: "RiskTwin India",
+    subtitle: "Real-Time Multi-Risk Intelligence Platform",
+    bullets: [
+      "Analyzes location risk with live weather, AQI, and hazard feeds plus explainable scoring panels",
+      "Interactive India map and safe-place recommendations for decision-support use cases",
+    ],
+    tech: ["React", "TypeScript", "Leaflet", "Tailwind CSS"],
+    github: "https://github.com/SaiNihar18/risktwin-india",
+  },
+  {
+    title: "Doom Patrol",
+    subtitle: "Privacy-First Anti Doom-Scrolling Extension",
+    bullets: [
+      "Chrome extension tracks active session time and rapid scroll velocity on addictive feeds",
+      "Injects intervention overlays with friction controls, while keeping all data on-device",
+    ],
+    tech: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
+    github: "https://github.com/SaiNihar18/doom-patrol",
+  },
+  {
     title: "Walmart Data Insights",
     subtitle: "End-to-End Data Analysis",
     bullets: [

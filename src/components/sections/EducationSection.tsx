@@ -13,6 +13,12 @@ const education = [
     degree: "Pre-University Course",
     grade: "CGPA: 9.65",
   },
+  {
+    institution: "Dreamz High School",
+    period: "2021",
+    degree: "SSC",
+    grade: "CGPA: 10.0",
+  },
 ];
 
 const EducationSection = () => {

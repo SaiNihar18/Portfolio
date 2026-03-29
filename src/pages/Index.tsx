@@ -27,11 +27,11 @@ const Index = () => {
         >
           <div className="px-5 sm:px-8 pt-8 sm:pt-10 pb-6">
             <div
-              className="flex justify-center mb-6 animate-fade-scale"
+              className="flex justify-center mb-6 animate-slide-up"
               style={{ animationDelay: "0.4s", opacity: 0, animationFillMode: "forwards" }}
             >
-              <div className="w-40 h-40 avatar-ring">
-                <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover rounded-full" />
+              <div className="w-44 h-44 avatar-ring">
+                <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover rounded-full" loading="eager" decoding="sync" />
               </div>
             </div>
 

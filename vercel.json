@@ -27,7 +27,7 @@
   "redirects": [
     {
       "source": "/resume",
-      "destination": "/src/assets/DS_Resume_1.pdf",
+      "destination": "/DS_Resume_1.pdf",
       "permanent": false
     }
   ]

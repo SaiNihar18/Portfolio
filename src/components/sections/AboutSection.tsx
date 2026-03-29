@@ -1,11 +1,10 @@
-import { MapPin, GraduationCap, Target } from "lucide-react";
-import avatar from "@/assets/avatar.jpg";
+import { MapPin, GraduationCap } from "lucide-react";
+import avatar from "@/assets/avatar_2.png";
 
 const AboutSection = () => {
   const details = [
     { icon: MapPin, label: "Location", value: "Amaravati, India" },
-    { icon: GraduationCap, label: "Education", value: "B.Tech CSE, VIT Amaravati (CGPA: 9.0)" },
-    { icon: Target, label: "Career Focus", value: "Data Analyst / Data Scientist / ML Engineer" },
+    { icon: GraduationCap, label: "Education", value: "B.Tech CSE, VIT Amaravati" },
   ];
 
   return (
@@ -17,15 +16,15 @@ const AboutSection = () => {
 
         <div className="card-3d p-8 md:p-10">
           <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-            <div className="w-40 h-40 avatar-ring flex-shrink-0">
-              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover rounded-full" />
+            <div className="w-44 h-56 about-photo-frame flex-shrink-0">
+              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div className="flex-1 text-center md:text-left">
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Data Science undergraduate with hands-on experience in exploratory data analysis,
-                machine learning, and deep learning on real-world datasets. Strong in building
-                data-driven solutions, model experimentation, evaluation, and converting analytical
-                results into actionable insights.
+                Computer Science undergraduate interested in Artificial Intelligence and Machine
+                Learning, with experience in real-world data, machine learning models, and
+                techniques like semantic search and embeddings. Actively applying data science to
+                build practical solutions.
               </p>
               <div className="flex flex-col gap-3">
                 {details.map((d) => (
