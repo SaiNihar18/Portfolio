@@ -11,12 +11,27 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+
+# Coverage and cache
+coverage
+.nyc_output
+.cache
+.turbo
+*.tsbuildinfo
+
+# Deployment and cloud tooling
+.vercel
+.netlify
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+.envrc
 *.suo
 *.ntvs*
 *.njsproj

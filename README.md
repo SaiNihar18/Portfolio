@@ -1,115 +1,88 @@
-# Sai Nihar Kunala - Data Science Portfolio
+# Sai Nihar Kunala - Portfolio
 
-## About
+A personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and shadcn-ui.
 
-This is a modern, responsive portfolio website showcasing my work as a Data Scientist and Machine Learning Engineer. Built with cutting-edge technologies including React, TypeScript, and Tailwind CSS.
+## Tech Stack
 
-## Technologies Used
+- React 18 + TypeScript
+- Vite 5
+- Tailwind CSS + shadcn-ui (Radix UI)
+- React Router
+- Vitest + Testing Library
+- ESLint
 
-This project is built with:
+## Features
 
-- **Vite** - Next generation frontend tooling
-- **TypeScript** - Typed JavaScript
-- **React** - UI library
-- **shadcn-ui** - High-quality UI components
-- **Tailwind CSS** - Utility-first CSS framework
-- **React Router** - Client-side routing
-- **React Hook Form** - Performant forms
-- **Recharts** - Composable charting library
+- Responsive single-page portfolio layout
+- Light/dark theme toggle with persisted preference
+- Sections for About, Education, Skills, Projects, Research, Certifications, Resume, and Contact
+- Social links and project links
+- Resume preview/download section
 
-## Development Setup
+## Local Development
 
 ### Prerequisites
-- Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-### Installation & Development
+- Node.js 18+
+- npm 9+
 
-```sh
-# Step 1: Clone the repository
-git clone <YOUR_GIT_URL>
+### Run Locally
 
-# Step 2: Navigate to the project directory
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install dependencies
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd Portfolio
 npm install
-
-# Step 4: Start the development server with auto-reloading
 npm run dev
 ```
 
-The development server will start at `http://localhost:8080/`
+Dev server runs at `http://localhost:8080`.
 
-## Build & Deployment
+## Scripts
 
-To create a production build:
-
-```sh
-npm run build
-```
-
-To preview the production build locally:
-
-```sh
-npm run preview
-```
-
-## Testing
-
-Run tests with:
-
-```sh
-npm run test        # Run tests once
-npm run test:watch  # Watch mode for development
-```
-
-## Linting
-
-Check code quality:
-
-```sh
-npm run lint
+```bash
+npm run dev        # Start dev server
+npm run build      # Production build
+npm run preview    # Preview production build locally
+npm run lint       # Lint the project
+npm run test       # Run tests once
+npm run test:watch # Run tests in watch mode
 ```
 
 ## Project Structure
 
-```
+```text
 src/
-├── components/          # Reusable UI components
-│   ├── sections/       # Page sections (About, Projects, etc.)
-│   ├── ui/             # shadcn-ui components
-│   └── ...             # Navigation, Footer, etc.
-├── pages/              # Page components
-├── assets/             # Images and static files
-├── lib/                # Utility functions
-├── hooks/              # Custom React hooks
-└── App.tsx             # Main application component
+	assets/              Static assets (images, resume)
+	components/
+		sections/          Portfolio section components
+		ui/                Reusable shadcn-ui components
+	hooks/               Custom hooks
+	lib/                 Utility helpers
+	pages/               Route/page components
 ```
 
-## Features
+## Deployment
 
-- ✨ Modern, responsive design
-- 🌓 Dark/Light theme support
-- 📱 Mobile-friendly interface
-- ⚡ Fast performance with Vite
-- ♿ Accessible components with Radix UI
-- 🎯 Smooth scroll navigation
-- 📊 Project showcase with filtering
-- 🔗 Social media integration
-- 📄 Resume preview with zoom
+This project is ready for Vercel deployment.
 
-## Sections
+- Build command: `npm run build`
+- Output directory: `dist`
 
-- **Home** - Hero section with introduction
-- **About** - Personal background and focus areas
-- **Education** - Academic credentials
-- **Skills** - Technical skills organized by category
-- **Projects** - Featured project showcase with GitHub links
-- **Research** - Published research and publications
-- **Certifications** - Professional certifications and achievements
-- **Resume** - Download and preview resume
-- **Contact** - Get in touch form and contact information
+If deploying on Vercel, keep the root directory as this repository root.
+
+## Pre-Publish Safety Checklist
+
+- No API keys or secrets are committed
+- `.env` files are ignored by `.gitignore`
+- Generated folders like `node_modules` and `dist` are ignored
+- Lint, build, and tests pass before pushing
+
+Recommended before each push:
+
+```bash
+npm run lint && npm run build && npm run test
+```
 
 ## License
 
-© 2025 Sai Nihar Kunala. All rights reserved.
+© 2026 Sai Nihar Kunala. All rights reserved.
