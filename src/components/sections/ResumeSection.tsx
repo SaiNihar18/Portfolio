@@ -5,9 +5,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import resumePdf from "@/assets/Resume.pdf";
-
-const RESUME_URL = resumePdf;
+const RESUME_URL = "/Resume_.pdf";
 
 const ResumeSection = () => {
   const [open, setOpen] = useState(false);

@@ -49,44 +49,47 @@
   }
 
   .dark {
-    --background: 200 5% 10%;
+    --background: 220 14% 10%;
     --foreground: 216 14% 93%;
 
-    --card: 210 4% 15%;
+    --card: 220 10% 15%;
     --card-foreground: 216 14% 93%;
 
-    --popover: 210 4% 15%;
+    --popover: 220 10% 15%;
     --popover-foreground: 216 14% 93%;
 
-    --primary: 224 100% 65%;
+    /* Electric blue — main CTAs, Live Demo, hero Contact button */
+    --primary: 220 90% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 224 60% 55%;
+    /* Soft violet/indigo — Projects hero button */
+    --secondary: 265 65% 68%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 200 4% 12%;
-    --muted-foreground: 210 8% 65%;
+    --muted: 220 8% 13%;
+    --muted-foreground: 215 10% 60%;
 
-    --accent: 224 80% 60%;
-    --accent-foreground: 0 0% 100%;
+    /* Warm amber/gold — Resume hero button, GitHub (with live), cert year badges */
+    --accent: 38 85% 60%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 95%;
 
-    --border: 200 5% 20%;
-    --input: 200 5% 20%;
-    --ring: 224 100% 65%;
+    --border: 220 8% 22%;
+    --input: 220 8% 22%;
+    --ring: 220 90% 65%;
 
-    --dash-color: 224 40% 40%;
+    --dash-color: 265 30% 38%;
 
-    --sidebar-background: 200 5% 9%;
+    --sidebar-background: 220 14% 9%;
     --sidebar-foreground: 216 14% 93%;
     --sidebar-primary: 216 14% 93%;
-    --sidebar-primary-foreground: 200 5% 9%;
-    --sidebar-accent: 200 4% 12%;
+    --sidebar-primary-foreground: 220 14% 9%;
+    --sidebar-accent: 220 8% 13%;
     --sidebar-accent-foreground: 216 14% 93%;
-    --sidebar-border: 200 5% 20%;
-    --sidebar-ring: 224 100% 65%;
+    --sidebar-border: 220 8% 22%;
+    --sidebar-ring: 220 90% 65%;
   }
 }
 
