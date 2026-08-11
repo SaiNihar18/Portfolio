@@ -18,9 +18,9 @@ const ResumeSection = () => {
           Resume
         </h2>
 
-        <div className="card-3d p-10 inline-flex flex-col items-center mx-auto">
-          <div className="btn-3d p-6 bg-muted mb-6">
-            <FileSearch size={48} className="text-muted-foreground" />
+        <div className="card-3d p-10 inline-flex flex-col items-center mx-auto group">
+          <div className="btn-3d p-6 bg-muted mb-6 transition-transform duration-300 group-hover:scale-105 group-hover:bg-muted/70">
+            <FileSearch size={48} className="text-muted-foreground transition-transform duration-300 group-hover:translate-y-[-4px]" />
           </div>
           <button
             onClick={() => { setZoom(100); setOpen(true); }}

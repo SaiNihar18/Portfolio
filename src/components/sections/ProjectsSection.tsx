@@ -109,7 +109,7 @@ const ProjectsSection = () => {
 
         <div className="grid gap-8 sm:grid-cols-2">
           {projects.map((proj) => (
-            <div key={proj.title} className="card-3d flex flex-col overflow-hidden">
+            <div key={proj.title} className="card-3d flex flex-col overflow-hidden group">
 
               {/* Thumbnail */}
               <div className="w-full aspect-video border-b-[3px] border-foreground dark:border-border overflow-hidden bg-muted">
@@ -118,7 +118,7 @@ const ProjectsSection = () => {
                     src={proj.image}
                     alt={proj.title}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
                   <div className="w-full h-full bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 flex items-center justify-center font-serif text-lg font-bold text-muted-foreground/50 select-none px-6 text-center">

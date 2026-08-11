@@ -1,4 +1,19 @@
+import { useEffect, useRef } from "react";
+
 const DashPattern = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (containerRef.current) {
+        containerRef.current.style.setProperty("--mouse-x", `${e.clientX}px`);
+        containerRef.current.style.setProperty("--mouse-y", `${e.clientY}px`);
+      }
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   const groups = [
     { top: '8%', left: '4%', rotate: -45, delay: 0 },
     { top: '30%', left: '7%', rotate: -30, delay: 0.5 },
@@ -13,7 +28,26 @@ const DashPattern = () => {
   ];
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
+    <div ref={containerRef} className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      {/* Subtle modern developer grid pattern */}
+      <div className="absolute inset-0 bg-grid opacity-70" />
+
+      {/* Interactive cursor-tracking ambient glow layer */}
+      <div 
+        className="absolute inset-0 bg-ambient-glow"
+        style={{
+          background: `radial-gradient(700px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), hsl(var(--primary) / 0.08), transparent 80%)`,
+        }}
+      />
+
+      {/* Second slower orbital soft glow for depth */}
+      <div 
+        className="absolute inset-0 bg-ambient-glow-secondary hidden dark:block"
+        style={{
+          background: `radial-gradient(1000px circle at calc(100vw - var(--mouse-x, 50vw)) calc(100vh - var(--mouse-y, 50vh)), hsl(var(--secondary) / 0.03), transparent 80%)`,
+        }}
+      />
+
       {groups.map((g, i) => (
         <div
           key={i}

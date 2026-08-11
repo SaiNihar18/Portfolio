@@ -1,4 +1,5 @@
 import { Award, ExternalLink } from "lucide-react";
+import useScrollReveal from "@/hooks/useScrollReveal";
 
 const certifications = [
   { title: "Microsoft Azure Data Fundamentals (DP-900)", year: "2025", link: "https://www.credly.com/badges/37ba80d9-e24b-42b3-b4aa-350823b79301/linked_in_profile" },
@@ -15,16 +16,52 @@ const achievements = [
 ];
 
 const CertificationsSection = () => {
+  const heading = useScrollReveal({ threshold: 0.1 });
+  const certCard = useScrollReveal({ threshold: 0.15 });
+  const achCard = useScrollReveal({ threshold: 0.15 });
+
+  const headingStyle = heading.mounted
+    ? {
+        opacity: heading.isVisible ? 1 : 0,
+        transform: heading.isVisible ? "translateY(0)" : "translateY(16px)",
+        transition: "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+      }
+    : {};
+
+  const certStyle = certCard.mounted
+    ? {
+        opacity: certCard.isVisible ? 1 : 0,
+        transform: certCard.isVisible ? "translateX(0)" : "translateX(-32px)",
+        transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+      }
+    : {};
+
+  const achStyle = achCard.mounted
+    ? {
+        opacity: achCard.isVisible ? 1 : 0,
+        transform: achCard.isVisible ? "translateX(0)" : "translateX(32px)",
+        transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+      }
+    : {};
+
   return (
     <section id="certifications" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10 text-center">
+        <h2
+          ref={heading.ref}
+          style={headingStyle}
+          className="font-serif text-3xl md:text-4xl text-foreground mb-10 text-center"
+        >
           Certifications & Achievements
         </h2>
 
         <div className="grid gap-6 md:grid-cols-2">
           {/* Certifications */}
-          <div className="card-3d p-6">
+          <div
+            ref={certCard.ref}
+            style={certStyle}
+            className="card-3d p-6"
+          >
             <h3 className="font-serif text-xl text-card-foreground mb-5 flex items-center gap-2">
               <Award size={20} className="text-primary" /> Certifications
             </h3>
@@ -35,14 +72,14 @@ const CertificationsSection = () => {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 hover:opacity-80 transition-opacity group"
+                  className="flex items-start gap-3 p-2 rounded-md hover:bg-muted/50 transition-all duration-300 group hover:-translate-y-0.5"
                 >
-                  <span className="btn-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold flex-shrink-0 mt-0.5">
+                  <span className="btn-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold flex-shrink-0 mt-0.5 transition-transform group-hover:scale-105">
                     {cert.year}
                   </span>
                   <div className="flex-1 flex items-start gap-2">
-                    <p className="text-sm text-card-foreground font-medium flex-1">{cert.title}</p>
-                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-card-foreground font-medium flex-1 transition-colors group-hover:text-primary">{cert.title}</p>
+                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300 flex-shrink-0 mt-0.5" />
                   </div>
                 </a>
               ))}
@@ -50,7 +87,11 @@ const CertificationsSection = () => {
           </div>
 
           {/* Achievements */}
-          <div className="card-3d p-6">
+          <div
+            ref={achCard.ref}
+            style={achStyle}
+            className="card-3d p-6"
+          >
             <h3 className="font-serif text-xl text-card-foreground mb-5 flex items-center gap-2">
               <Award size={20} className="text-accent" /> Achievements
             </h3>
