@@ -18,20 +18,16 @@ const ResearchSection = () => {
           <h3 className="font-serif text-xl md:text-2xl text-card-foreground mt-2 mb-2">
             Comparative Evaluation of ML, DL, and Hybrid Models for Pneumonia Detection
           </h3>
-          <p className="text-sm text-muted-foreground mb-4">Co-author · 2025</p>
+          <p className="text-sm text-muted-foreground mb-4">Co-Author | IEEE Conference Publication · 2025</p>
 
           <ul className="text-sm text-muted-foreground leading-relaxed space-y-2 mb-6">
             <li className="flex gap-2">
               <span className="text-primary mt-0.5">▸</span>
-              RSNA & Chest X-ray datasets (26,000+ images)
+              Designed and evaluated Vision Transformer and Autoencoder + XGBoost models on 26,000+ X-ray images
             </li>
             <li className="flex gap-2">
               <span className="text-primary mt-0.5">▸</span>
-              Implemented Vision Transformers and Autoencoder + XGBoost
-            </li>
-            <li className="flex gap-2">
-              <span className="text-primary mt-0.5">▸</span>
-              Applied PCA, SMOTE, and normalization techniques
+              Applied preprocessing techniques including PCA, SMOTE, and normalization to improve model generalization and evaluation workflows
             </li>
           </ul>
 

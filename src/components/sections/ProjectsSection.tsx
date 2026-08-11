@@ -65,12 +65,12 @@ const projects = [
     title: "Walmart Data Insights",
     subtitle: "End-to-End Data Analysis",
     bullets: [
-      "Data cleaning, EDA, and feature engineering on sales data",
-      "SQL analysis for sales trends, customer behavior, and product profitability",
+      "Built a retail analytics platform with a Python ETL pipeline to process 10k+ Walmart records and load cleaned data into PostgreSQL",
+      "Solved 9 retail business problems using SQL and ML (K-Means/XGBoost) with an interactive Streamlit dashboard",
     ],
-    tech: ["Python", "SQL", "Pandas", "Matplotlib"],
+    tech: ["Python", "PostgreSQL", "SQL", "Streamlit", "XGBoost"],
     github: "https://github.com/SaiNihar18/walmart-data-insights",
-    live: null,
+    live: "https://walmart-data-insights.streamlit.app",
     image: "/project_thumbnails/walmart_data_insights.png",
   },
   {
@@ -89,8 +89,8 @@ const projects = [
     title: "Brain Tumor Detection",
     subtitle: "Deep Learning for MRI Classification",
     bullets: [
-      "Xception CNN model for MRI classification",
-      "Applied preprocessing, normalization, and data augmentation",
+      "Developed a fine-tuned Xception CNN model to classify brain tumor MRI scans into four distinct categories with high accuracy",
+      "Implemented advanced preprocessing pipelines featuring CLAHE contrast enhancement, min-max scaling, and real-time data augmentation",
     ],
     tech: ["Python", "TensorFlow", "Xception", "NumPy"],
     github: "https://github.com/SaiNihar18/NeuroScanAI",

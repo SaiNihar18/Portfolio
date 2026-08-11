@@ -1,32 +1,32 @@
 const skillGroups = [
   {
     category: "Programming & Databases",
-    skills: ["Python", "Java", "R", "MySQL", "MongoDB"],
+    skills: ["Python", "Java", "SQL", "PostgreSQL", "MySQL", "MongoDB"],
     color: "bg-primary text-primary-foreground",
   },
   {
-    category: "Data Analysis",
-    skills: ["Exploratory Data Analysis", "Data Cleaning", "Feature Engineering"],
+    category: "AI & Machine Learning",
+    skills: ["Machine Learning", "Deep Learning", "TensorFlow", "PyTorch", "NLP", "LLM Applications", "RAG"],
     color: "bg-secondary text-secondary-foreground",
   },
   {
-    category: "Machine Learning",
-    skills: ["Supervised Learning", "Classification", "Model Evaluation"],
+    category: "Backend & Web",
+    skills: ["FastAPI", "REST APIs", "JWT Authentication", "ETL Pipelines", "HTML", "CSS", "JavaScript", "Streamlit"],
     color: "bg-accent text-accent-foreground",
   },
   {
-    category: "Deep Learning",
-    skills: ["CNNs", "ResNet", "Vision Transformers", "Model Fine-tuning"],
+    category: "Core CS",
+    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
     color: "bg-primary text-primary-foreground",
   },
   {
-    category: "Libraries & Tools",
-    skills: ["Pandas", "NumPy", "Scikit-learn", "TensorFlow", "PyTorch", "Matplotlib", "Git", "Excel", "Kaggle"],
+    category: "Data Science & Analytics",
+    skills: ["Statistical Analysis", "Pandas", "Scikit-Learn", "Matplotlib", "NumPy"],
     color: "bg-secondary text-secondary-foreground",
   },
   {
-    category: "Cloud",
-    skills: ["Azure", "AWS"],
+    category: "Cloud & Tools",
+    skills: ["Azure", "AWS", "Cloudflare Workers", "Render", "Git", "GitHub", "Kaggle", "GitHub Copilot", "Cursor"],
     color: "bg-accent text-accent-foreground",
   },
 ];

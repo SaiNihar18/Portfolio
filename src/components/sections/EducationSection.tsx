@@ -5,7 +5,7 @@ const education = [
     institution: "Vellore Institute of Technology, Amaravati",
     period: "2023 – Present",
     degree: "B.Tech Computer Science & Engineering",
-    grade: "CGPA: 9.0",
+    grade: "CGPA: 9.02",
   },
   {
     institution: "RGUKT IIIT Nuzvid",

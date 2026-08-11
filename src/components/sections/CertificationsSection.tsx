@@ -8,7 +8,7 @@ const certifications = [
 ];
 
 const achievements = [
-  "Secured a position in the top 1% among 75,000 candidates in RGUKT CET 2021.",
+  "Selected for Amazon ML Summer School 2026.",
   "Ranked in the top 5% nationwide in NPTEL Data Science for Engineers.",
   "Smart India Hackathon 2025: Top 4 teams in internal selection rounds.",
   "Ranked in the top 1% nationwide in NPTEL Introduction to Industry 4.0 and Industrial Internet of Things.",
