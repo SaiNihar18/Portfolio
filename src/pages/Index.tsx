@@ -1,10 +1,11 @@
 import { FileText, FolderCode, Mail } from "lucide-react";
-import avatar from "@/assets/avatar.jpg";
+import avatar from "@/assets/avatar.webp";
 import DashPattern from "@/components/DashPattern";
 import Navbar from "@/components/Navbar";
 import SocialIcons from "@/components/SocialIcons";
 import AboutSection from "@/components/sections/AboutSection";
 import EducationSection from "@/components/sections/EducationSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ResearchSection from "@/components/sections/ResearchSection";
 import SkillsSection from "@/components/sections/SkillsSection";
@@ -18,9 +19,10 @@ const Index = () => {
     <div className="min-h-screen bg-background relative overflow-x-hidden">
       <DashPattern />
       <Navbar />
+      <main className="relative z-10">
 
       {/* Hero / Home */}
-      <section id="home" className="min-h-screen flex items-center justify-center px-4 sm:p-4 pt-24 sm:pt-20 pb-8">
+      <section id="home" className="min-h-[100svh] flex items-center justify-center px-4 sm:p-4 pt-24 sm:pt-20 pb-8">
         <div
           className="w-full max-w-lg card-3d relative z-10 animate-fade-up overflow-hidden"
           style={{ animationDelay: "0.1s", opacity: 0, animationFillMode: "forwards" }}
@@ -85,13 +87,15 @@ const Index = () => {
 
       <AboutSection />
       <EducationSection />
+      <ExperienceSection />
       <ProjectsSection />
       <ResearchSection />
       <SkillsSection />
       <CertificationsSection />
       <ResumeSection />
       <ContactSection />
-      <Footer />
+      </main>
+      <div className="relative z-10"><Footer /></div>
     </div>
   );
 };

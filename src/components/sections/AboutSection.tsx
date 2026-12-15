@@ -1,5 +1,6 @@
+import Reveal from "@/components/Reveal";
 import { MapPin, GraduationCap } from "lucide-react";
-import avatar from "@/assets/avatar_2.png";
+import avatar from "@/assets/about.webp";
 
 const AboutSection = () => {
   const details = [
@@ -10,14 +11,12 @@ const AboutSection = () => {
   return (
     <section id="about" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10 animate-slide-up text-center">
-          About Me
-        </h2>
+        <Reveal className="text-center mb-10"><h2 className="font-serif text-3xl md:text-4xl text-foreground heading-stripe">About Me</h2></Reveal>
 
-        <div className="card-3d p-8 md:p-10">
+        <Reveal><div className="card-3d p-8 md:p-10">
           <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
             <div className="w-44 h-56 about-photo-frame flex-shrink-0">
-              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover" loading="lazy" />
+              <img src={avatar} alt="Sai Nihar Kunala" className="w-full h-full object-cover object-top" loading="lazy" width={720} height={960} />
             </div>
             <div className="flex-1 text-center md:text-left">
               <p className="text-muted-foreground leading-relaxed mb-6">
@@ -27,9 +26,10 @@ const AboutSection = () => {
                 build practical solutions.
               </p>
               <div className="flex flex-col gap-3">
-                {details.map((d) => (
-                  <div key={d.label} className="flex items-center gap-3 justify-center md:justify-start">
-                    <div className="btn-3d p-2 bg-primary text-primary-foreground">
+                {details.map((d, i) => (
+                  <Reveal key={d.label} delay={250 + i * 120}>
+                  <div className="flex items-center gap-3 justify-center md:justify-start">
+                    <div className="tag-3d p-2 bg-primary text-primary-foreground">
                       <d.icon size={16} />
                     </div>
                     <div>
@@ -37,11 +37,12 @@ const AboutSection = () => {
                       <p className="text-card-foreground font-medium text-sm">{d.value}</p>
                     </div>
                   </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

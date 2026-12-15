@@ -1,16 +1,15 @@
+import Reveal from "@/components/Reveal";
 import { FileText, ExternalLink } from "lucide-react";
 
 const ResearchSection = () => {
   return (
     <section id="research" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10 text-center">
-          Research Work
-        </h2>
+        <Reveal className="text-center mb-10"><h2 className="font-serif text-3xl md:text-4xl text-foreground heading-stripe">Research Work</h2></Reveal>
 
-        <div className="card-3d p-8 md:p-10 border-primary dark:border-primary border-[3px] relative">
+        <Reveal><div className="card-3d p-8 md:p-10 border-primary dark:border-primary border-[3px] relative">
           {/* Highlight badge */}
-          <div className="absolute -top-4 left-6 btn-3d px-4 py-1 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
+          <div className="absolute -top-4 left-6 tag-3d px-4 py-1 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
             <FileText size={12} className="inline mr-1 -mt-0.5" />
             Published Research
           </div>
@@ -42,7 +41,7 @@ const ResearchSection = () => {
           <p className="text-xs text-muted-foreground mt-3">
             DOI: 10.1109/GIEST66547.2025.11387121
           </p>
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

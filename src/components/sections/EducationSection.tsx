@@ -33,7 +33,7 @@ const EducationCard = ({ edu, index }: { edu: typeof education[0]; index: number
           : index % 2 === 0
           ? "translateX(-32px)"
           : "translateX(32px)",
-        transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
       }
     : {};
 
@@ -64,7 +64,7 @@ const EducationCard = ({ edu, index }: { edu: typeof education[0]; index: number
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Calendar size={12} /> {edu.period}
             </span>
-            <span className="btn-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold">
+            <span className="tag-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold">
               {edu.grade}
             </span>
           </div>
@@ -80,7 +80,7 @@ const EducationSection = () => {
     ? {
         opacity: heading.isVisible ? 1 : 0,
         transform: heading.isVisible ? "translateY(0)" : "translateY(16px)",
-        transition: "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
       }
     : {};
 

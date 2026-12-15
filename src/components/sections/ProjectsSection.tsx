@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import { ExternalLink } from "lucide-react";
 
 const projects = [
@@ -11,7 +12,7 @@ const projects = [
     tech: ["RAG", "FastAPI", "Supabase", "React"],
     github: "https://github.com/SaiNihar18/IntelVault",
     live: "https://intelvault.intelvault.workers.dev/",
-    image: "/project_thumbnails/IntelVault.png",
+    image: "/project_thumbnails/IntelVault.webp",
   },
   {
     title: "Semantic Cache Search",
@@ -23,7 +24,7 @@ const projects = [
     tech: ["Python", "FastAPI", "FAISS", "SentenceTransformers"],
     github: "https://github.com/SaiNihar18/semantic-cache-search",
     live: "https://semantic-cache-search.vercel.app/",
-    image: "/project_thumbnails/Sematic_Cache.png",
+    image: "/project_thumbnails/Sematic_Cache.webp",
   },
   {
     title: "Pashu Vision",
@@ -35,7 +36,7 @@ const projects = [
     tech: ["Python", "ONNX", "ResNet-50", "JavaScript"],
     github: "https://github.com/SaiNihar18/Pashu-Vision",
     live: "https://pashu-vision-three.vercel.app/",
-    image: "/project_thumbnails/Pashu_Vision.png",
+    image: "/project_thumbnails/Pashu_Vision.webp",
   },
   {
     title: "RiskTwin India",
@@ -47,7 +48,7 @@ const projects = [
     tech: ["React", "TypeScript", "Leaflet", "Tailwind CSS"],
     github: "https://github.com/SaiNihar18/risktwin-india",
     live: "https://risktwin-india.vercel.app/",
-    image: "/project_thumbnails/Risk_Twin.png",
+    image: "/project_thumbnails/Risk_Twin.webp",
   },
   {
     title: "Doom Patrol",
@@ -59,7 +60,7 @@ const projects = [
     tech: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
     github: "https://github.com/SaiNihar18/doom-patrol",
     live: null,
-    image: "/project_thumbnails/Doom_patrol.png",
+    image: "/project_thumbnails/Doom_patrol.webp",
   },
   {
     title: "Walmart Data Insights",
@@ -71,7 +72,7 @@ const projects = [
     tech: ["Python", "PostgreSQL", "SQL", "Streamlit", "XGBoost"],
     github: "https://github.com/SaiNihar18/walmart-data-insights",
     live: "https://walmart-data-insights.streamlit.app",
-    image: "/project_thumbnails/walmart_data_insights.png",
+    image: "/project_thumbnails/walmart_data_insights.webp",
   },
   {
     title: "PiSec Guardian",
@@ -83,7 +84,7 @@ const projects = [
     tech: ["React", "Pi-hole", "Raspberry Pi", "TypeScript"],
     github: "https://github.com/SaiNihar18/pisec-guardian",
     live: "https://pisec-guardian.vercel.app/",
-    image: "/project_thumbnails/PiSec.png",
+    image: "/project_thumbnails/PiSec.webp",
   },
   {
     title: "Brain Tumor Detection",
@@ -95,7 +96,7 @@ const projects = [
     tech: ["Python", "TensorFlow", "Xception", "NumPy"],
     github: "https://github.com/SaiNihar18/NeuroScanAI",
     live: "https://neuro-scan-ai-gray.vercel.app/",
-    image: "/project_thumbnails/Brain_Tumor.png",
+    image: "/project_thumbnails/Brain_Tumor.webp",
   },
 ];
 
@@ -103,13 +104,12 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-20 px-4">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10 text-center">
-          Projects
-        </h2>
+        <Reveal className="text-center mb-10"><h2 className="font-serif text-3xl md:text-4xl text-foreground heading-stripe">Projects</h2></Reveal>
 
         <div className="grid gap-8 sm:grid-cols-2">
-          {projects.map((proj) => (
-            <div key={proj.title} className="card-3d flex flex-col overflow-hidden group">
+          {projects.map((proj, i) => (
+            <Reveal key={proj.title} delay={(i % 2) * 120} className="h-full">
+            <div className="card-3d flex flex-col overflow-hidden group h-full">
 
               {/* Thumbnail */}
               <div className="w-full aspect-video border-b-[3px] border-foreground dark:border-border overflow-hidden bg-muted">
@@ -118,6 +118,9 @@ const ProjectsSection = () => {
                     src={proj.image}
                     alt={proj.title}
                     loading="lazy"
+                    decoding="async"
+                    width={1000}
+                    height={563}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
@@ -151,7 +154,7 @@ const ProjectsSection = () => {
                   {proj.tech.map((t) => (
                     <span
                       key={t}
-                      className="btn-3d px-2 py-0.5 text-xs bg-muted text-muted-foreground font-semibold"
+                      className="tag-3d px-2 py-0.5 text-xs bg-muted text-muted-foreground font-semibold"
                     >
                       {t}
                     </span>
@@ -186,6 +189,7 @@ const ProjectsSection = () => {
               </div>
 
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

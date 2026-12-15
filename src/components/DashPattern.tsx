@@ -4,14 +4,17 @@ const DashPattern = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let raf = 0;
     const handleMouseMove = (e: MouseEvent) => {
-      if (containerRef.current) {
-        containerRef.current.style.setProperty("--mouse-x", `${e.clientX}px`);
-        containerRef.current.style.setProperty("--mouse-y", `${e.clientY}px`);
-      }
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        containerRef.current?.style.setProperty("--mouse-x", `${e.clientX}px`);
+        containerRef.current?.style.setProperty("--mouse-y", `${e.clientY}px`);
+      });
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("mousemove", handleMouseMove); };
   }, []);
 
   const groups = [
@@ -51,7 +54,7 @@ const DashPattern = () => {
       {groups.map((g, i) => (
         <div
           key={i}
-          className="absolute animate-float"
+          className="absolute animate-float opacity-40 sm:opacity-100"
           style={{
             top: g.top,
             left: g.left,

@@ -24,7 +24,7 @@ const CertificationsSection = () => {
     ? {
         opacity: heading.isVisible ? 1 : 0,
         transform: heading.isVisible ? "translateY(0)" : "translateY(16px)",
-        transition: "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
       }
     : {};
 
@@ -32,7 +32,7 @@ const CertificationsSection = () => {
     ? {
         opacity: certCard.isVisible ? 1 : 0,
         transform: certCard.isVisible ? "translateX(0)" : "translateX(-32px)",
-        transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
       }
     : {};
 
@@ -40,7 +40,7 @@ const CertificationsSection = () => {
     ? {
         opacity: achCard.isVisible ? 1 : 0,
         transform: achCard.isVisible ? "translateX(0)" : "translateX(32px)",
-        transition: "opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
       }
     : {};
 
@@ -74,7 +74,7 @@ const CertificationsSection = () => {
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 p-2 rounded-md hover:bg-muted/50 transition-all duration-300 group hover:-translate-y-0.5"
                 >
-                  <span className="btn-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold flex-shrink-0 mt-0.5 transition-transform group-hover:scale-105">
+                  <span className="tag-3d px-2 py-0.5 text-xs bg-accent text-accent-foreground font-bold flex-shrink-0 mt-0.5 transition-transform group-hover:scale-105">
                     {cert.year}
                   </span>
                   <div className="flex-1 flex items-start gap-2">

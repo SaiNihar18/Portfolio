@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import { useState } from "react";
 import { Download, Eye, ExternalLink, FileSearch, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
@@ -14,21 +15,23 @@ const ResumeSection = () => {
   return (
     <section id="resume" className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10">
-          Resume
-        </h2>
+        <Reveal className="mb-10"><h2 className="font-serif text-3xl md:text-4xl text-foreground heading-stripe">Resume</h2></Reveal>
 
-        <div className="card-3d p-10 inline-flex flex-col items-center mx-auto group">
-          <div className="btn-3d p-6 bg-muted mb-6 transition-transform duration-300 group-hover:scale-105 group-hover:bg-muted/70">
+        <Reveal variant="pop"><div className="card-3d p-10 inline-flex flex-col items-center mx-auto group">
+          <div className="tag-3d p-6 bg-muted mb-6 transition-transform duration-300 group-hover:scale-105 group-hover:bg-muted/70">
             <FileSearch size={48} className="text-muted-foreground transition-transform duration-300 group-hover:translate-y-[-4px]" />
           </div>
           <button
-            onClick={() => { setZoom(100); setOpen(true); }}
+            onClick={() => {
+              // Phones/tablets cannot render PDFs inside an iframe, so open the file directly.
+              if (window.matchMedia("(pointer: coarse)").matches) { window.open(RESUME_URL, "_blank", "noopener"); return; }
+              setZoom(100); setOpen(true);
+            }}
             className="btn-3d flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-semibold"
           >
             <Eye size={18} /> Preview Resume
           </button>
-        </div>
+        </div></Reveal>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -88,10 +91,11 @@ const ResumeSection = () => {
           {/* PDF Viewer */}
           <div className="flex-1 overflow-auto bg-muted/30">
             <iframe
-              src={RESUME_URL}
+              key={zoom}
+              src={`${RESUME_URL}#zoom=${zoom}`}
               title="Resume Preview"
               className="mx-auto block border-0"
-              style={{ width: `${zoom}%`, height: "100%", minHeight: "100%" }}
+              style={{ width: "100%", height: "100%", minHeight: "100%" }}
             />
           </div>
         </DialogContent>

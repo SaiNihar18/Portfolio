@@ -1,5 +1,4 @@
-const SocialIcons = () => {
-  const socials = [
+export const socials = [
     {
       label: "GitHub",
       href: "https://github.com/SaiNihar18",
@@ -21,11 +20,12 @@ const SocialIcons = () => {
       path: "M304.2 501.5L158.4 320.3 298.2 185c2.6-2.7 1.7-10.5-5.3-10.5h-69.2c-3.5 0-7 1.8-10.5 5.3L80.9 313.5V7.5q0-7.5-7.5-7.5H21.5Q14 0 14 7.5v497q0 7.5 7.5 7.5h51.9q7.5 0 7.5-7.5v-109l30.8-29.3 110.5 140.6c3 3.5 6.5 5.3 10.5 5.3h66.9q5.25 0 6-3z",
       viewBox: "0 0 320 512",
     },
-  ];
+];
 
+const SocialIcons = () => {
   return (
     <div className="flex items-center justify-center gap-6">
-      {socials.map((s, i) => (
+      {socials.map((s) => (
         <a
           key={s.label}
           href={s.href}
@@ -33,7 +33,6 @@ const SocialIcons = () => {
           rel="noopener noreferrer"
           aria-label={s.label}
           className="social-icon text-card-foreground"
-          style={{ animationDelay: `${1.1 + i * 0.08}s` }}
         >
           <svg viewBox={s.viewBox || "0 0 24 24"} fill="currentColor" className="w-6 h-6">
             <path d={s.path} />

@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/(.*)\\.(js|css|ttf|woff2?|ico|svg|png|jpg|jpeg)$",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
